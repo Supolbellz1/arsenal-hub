@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsenal Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+header {
+  padding: 20px;
+  background: #ef0107;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+.container {
+  padding: 15px;
+}
+.card {
+  background: #121a33;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+p {
+  color: #bbb;
+  font-size: 14px;
+}
+.badge {
+  font-size: 12px;
+  background: #ef0107;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.countdown {
+  font-size: 20px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔴 Arsenal Live Hub</header>
+
+<div class="container">
+
+<div class="card">
+<span class="badge">Next Match</span>
+<h2>Arsenal vs Manchester City</h2>
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="card">
+<span class="badge">Injury</span>
+<h2>Bukayo Saka ruled out</h2>
+<p>Major blow ahead of City clash. Squad adjustments expected.</p>
+</div>
+
+<div class="card">
+<span class="badge">Transfer</span>
+<h2>Arsenal scouting young talent</h2>
+<p>Club continues to monitor future prospects ahead of window.</p>
+</div>
+
+<div class="card">
+<span class="badge">Top News</span>
+<h2>Title race intensifies</h2>
+<p>Huge clash against City could define the season.</p>
+</div>
+
+</div>
+
+<script>
+// Match countdown
+const matchDate = new Date("April 25, 2026 16:30:00").getTime();
+
+const timer = setInterval(() => {
+  const now = new Date().getTime();
+  const diff = matchDate - now;
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    d + "d " + h + "h " + m + "m";
+
+}, 1000);
+</script>
+
+</body>
+</html>
